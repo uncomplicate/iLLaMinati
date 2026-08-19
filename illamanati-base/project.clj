@@ -1,13 +1,13 @@
-(defproject org.uncomplicate/illamanati-base "0.9.0"
+(defproject org.uncomplicate/illamanati-base "0.10.0"
   :license {:name "Eclipse Public License"
             :url "http://www.eclipse.org/legal/epl-v10.html"}
   :dependencies [[org.clojure/clojure "1.12.5"]
                  [org.clojure/core.async "1.10.874-alpha3"]
-                 [com.cnuernber/charred "1.038"]
+                 [com.cnuernber/charred "1.041"]
                  [org.bytedeco/sentencepiece-platform "0.2.1-1.5.13"]
                  [ai.djl.huggingface/tokenizers "0.36.0"]
-                 [org.uncomplicate/neanderthal-base "0.65.0"]
-                 [org.uncomplicate/deep-diamond-base "0.46.1"]]
+                 [org.uncomplicate/neanderthal-base "0.66.1"]
+                 [org.uncomplicate/deep-diamond-base "0.47.1"]]
 
   ;; Most of the following dependencies can be left out if you already have compatible binaries
   ;; installed globally through your operating system's package manager.
@@ -21,12 +21,12 @@
                                      *print-length* 128}
                        :jvm-opts ^:replace ["-Dclojure.compiler.direct-linking=true"
                                             "--enable-native-access=ALL-UNNAMED"]}
-             :linux {:dependencies [[org.uncomplicate/neanderthal-mkl "0.65.0"]
-                                    [org.bytedeco/mkl "2025.3-1.5.13" :classifier "linux-x86_64-redist"]]}
-             :windows {:dependencies [[org.uncomplicate/neanderthal-mkl "0.65.0"]
-                                      [org.bytedeco/mkl "2025.3-1.5.13" :classifier "windows-x86_64-redist"]]}
-             :macosx {:dependencies [[org.uncomplicate/neanderthal-accelerate "0.65.0"]
-                                     [org.bytedeco/openblas "0.3.31-1.5.13" :classifier "macosx-arm64"]]}}
+             :linux {:dependencies [[org.uncomplicate/neanderthal-mkl "0.66.1"]
+                                    [org.bytedeco/mkl "2026.1-1.5.14" :classifier "linux-x86_64-redist"]]}
+             :windows {:dependencies [[org.uncomplicate/neanderthal-mkl "0.66.1"]
+                                      [org.bytedeco/mkl "2026.1-1.5.14" :classifier "windows-x86_64-redist"]]}
+             :macosx {:dependencies [[org.uncomplicate/neanderthal-accelerate "0.66.1"]
+                                     [org.bytedeco/openblas "0.3.34-1.5.14" :classifier "macosx-arm64"]]}}
 
   :resource-paths ["data"]
   ;; Wee need this for the DNNL binaries, for the latest version is not available in the Maven Central yet
